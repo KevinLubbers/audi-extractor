@@ -51,12 +51,12 @@ if file_path:
         model_code = raw_model_text[0]
         model_msrp = raw_model_text[1]
         model_invoice = raw_model_text[2]
-        temp_option_list.append({"option": "*MDL", "name": "Base Price", "invoice": int(model_invoice), "msrp": int(model_msrp), "type": "Price"})
+        temp_option_list.append({"option": "*MDL", "name": "Base Price", "invoice": str(int(model_invoice)), "msrp": str(int(model_msrp)), "type": "Price"})
 
         dfrt_raw = dfrt_pattern.findall(each_match)[0].replace(",", "").replace("$", "").split(" ")
         dfrt_msrp = dfrt_raw[0]
         dfrt_invoice = dfrt_raw[1]
-        temp_option_list.append({"option": "DFRT", "name": "Destination Charge", "invoice": int(dfrt_invoice), "msrp": int(dfrt_msrp), "type": "Price"})
+        temp_option_list.append({"option": "DFRT", "name": "Destination Charge", "invoice": str(int(dfrt_invoice)), "msrp": str(int(dfrt_msrp)), "type": "Price"})
 
         #replace - for $0
         metallic_paint_raw = metallic_paint_pattern.findall(each_match)[0].replace(",", "").replace("$", "").replace("-", "0").split(" ")
@@ -69,7 +69,7 @@ if file_path:
             option_code = option[0]
             option_msrp = option[1]
             option_invoice = option[2]
-            temp_option_list.append({"option": option_code, "invoice": int(option_invoice), "msrp": int(option_msrp), "type": "IND"})
+            temp_option_list.append({"option": option_code, "invoice": str(int(option_invoice)), "msrp": str(int(option_msrp)), "type": "IND"})
 
         port_text_matches = port_installed_text_pattern.findall(each_match)
         if port_text_matches:
@@ -79,13 +79,13 @@ if file_path:
                 option_code = option[0]
                 option_msrp = option[1]
                 option_invoice = option[2]
-                temp_option_list.append({"option": option_code, "invoice": int(option_invoice), "msrp": int(option_msrp), "type": "PORT"})
+                temp_option_list.append({"option": option_code, "invoice": str(int(option_invoice)), "msrp": str(int(option_msrp)), "type": "PORT"})
 
         interiors_raw = interior_pattern.findall(each_match)[0].replace("(", "").replace(")", "")
         only_interiors = re.compile(r"\b[A-Z]{2}\b").findall(interiors_raw)
         for each_interior in only_interiors:
             option_code = each_interior
-            temp_option_list.append({"option": option_code, "invoice": 0, "msrp": 0, "type": "INT"})
+            temp_option_list.append({"option": option_code, "invoice": "0", "msrp": "0", "type": "INT"})
         
         paints = paint_pattern.finditer(paint_text_pattern.findall(each_match)[0])
         for each_paint in paints:
@@ -105,7 +105,7 @@ if file_path:
             else:
                 paint_msrp = "0"
                 paint_invoice = "0"
-            temp_option_list.append({"option": option_code, "name": option_name, "invoice": int(paint_invoice), "msrp": int(paint_msrp), "type": "Color"})
+            temp_option_list.append({"option": option_code, "name": option_name, "invoice": str(int(paint_invoice)), "msrp": str(int(paint_msrp)), "type": "Color"})
 
         model_list.append({"model": model_code, "options": temp_option_list})
         #end each model loop
