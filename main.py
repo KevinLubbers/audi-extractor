@@ -31,7 +31,7 @@ if file_path:
     dfrt_pattern = re.compile(r"(?:Destination\s*Charge\s*\(subject\s*to\s*change,\s*add\s*to\s*all\s*orders\):\s\$)(\d{1,3},?\d{1,3}\s\$\d{1,3},?\d{1,3})")
     #new pattern accounts for paints with NO PRICE aka - -     keep in mind need to convert - - to $0
     #ALSO Keep in mind CRYSTAL EFFECT paint present in MY27, think if it will be an issue for MY28
-    metallic_paint_pattern = re.compile(r"(?<=Metallic or pearl effect paint:\s\$)\d{1,3},?\d{1,3}\s\$\d{1,3},?\d{1,3}|(?<=Metallic or pearl effect paint:\s)-\s-")
+    metallic_paint_pattern = re.compile(r"(?:Metallic\s*or\s*pearl\s*effect\s*paint:\s*\$?)(\d{1,3},?\d{1,3}\s\$\d{1,3},?\d{1,3}|-\s-)")
     #includes options with no price
     option_pattern = re.compile(r"\b\w{3}\s\$\d{1,3},?\d{1,3}\s\$\d{1,3},?\d{1,3}|\b\w{3}\s\$0\s\$0")
     option_text_pattern = re.compile(r"STANDARD FEATURES(?:(?!Port Installed Accessories\n|EXTERIOR COLOR).*\n)*(?:EXTERIOR COLOR|Port Installed Accessories\n)")
