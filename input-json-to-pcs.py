@@ -315,6 +315,7 @@ try:
                 #user adds the name of the option if it doesn't have a name
                 if not each_option.get("name"):
                     each_option["name"] = easygui.enterbox(f"Enter the name for option {each_option["option"]}:", "New Audi Option Name")
+                pcs_window[0].activate()
                 bad_options.append(each_option)
                 addBadOption(each_option["option"], each_option["name"], each_option["type"], each_option["invoice"], each_option["msrp"])
             else:
