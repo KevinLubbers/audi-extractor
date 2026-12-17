@@ -28,7 +28,7 @@ if file_path:
     each_model_text = each_model_text_pattern.findall(whole_text)
 
     model_pattern = re.compile(r"\w{6}\s\$\d{1,3},?\d{1,3}\s\$\d{1,3},?\d{1,3}")
-    dfrt_pattern = re.compile(r"(?<=Destination Charge \(subject to change, add to all orders\):\s\$)\d{1,3},?\d{1,3}\s\$\d{1,3},?\d{1,3}")
+    dfrt_pattern = re.compile(r"(?<=Destination Charge \(subject to change, add to all orders\):\s\$|DestinationCharge\(subject tochange,add toall orders\):\s\$)\d{1,3},?\d{1,3}\s\$\d{1,3},?\d{1,3}")
     #new pattern accounts for paints with NO PRICE aka - -     keep in mind need to convert - - to $0
     #ALSO Keep in mind CRYSTAL EFFECT paint present in MY27, think if it will be an issue for MY28
     metallic_paint_pattern = re.compile(r"(?<=Metallic or pearl effect paint:\s\$)\d{1,3},?\d{1,3}\s\$\d{1,3},?\d{1,3}|(?<=Metallic or pearl effect paint:\s)-\s-")
