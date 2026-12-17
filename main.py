@@ -34,11 +34,12 @@ if file_path:
     metallic_paint_pattern = re.compile(r"(?:Metallic\s*or\s*pearl\s*effect\s*paint:\s*\$?)(\d{1,3},?\d{1,3}\s\$\d{1,3},?\d{1,3}|-\s-)")
     #includes options with no price
     option_pattern = re.compile(r"\b\w{3}\s\$\d{1,3},?\d{1,3}\s\$\d{1,3},?\d{1,3}|\b\w{3}\s\$0\s\$0")
-    option_text_pattern = re.compile(r"STANDARD FEATURES(?:(?!Port Installed Accessories\n|EXTERIOR COLOR).*\n)*(?:EXTERIOR COLOR|Port Installed Accessories\n)")
+    option_text_pattern = re.compile(r"STANDARD\s*FEATURES(?:(?!Port Installed Accessories\n|EXTERIOR COLOR).*\n)*(?:EXTERIOR COLOR|Port Installed Accessories\n)")
+    #option_text_pattern = re.compile(r"STANDARD FEATURES(?:(?!Port Installed Accessories\n|EXTERIOR COLOR).*\n)*(?:EXTERIOR COLOR|Port Installed Accessories\n)")
     port_installed_text_pattern = re.compile(r"PORT INSTALLED(?:(?!EXTERIOR COLOR / CODE\n).*\n)*(?:EXTERIOR COLOR / CODE\n)")
     #uses multi line RegEx - Keep in mind to use flags=re.MULTILINE
     paint_pattern = re.compile(r"(?P<normal_paint_order>^.*\n^(?:X\s?|-\s?|x\s?)+\n^[A-Z0-9]{4}\b)|(?P<odd_order_paint>^.*\n^[A-Z0-9]{4}\b)", flags=re.MULTILINE)
-    paint_text_pattern = re.compile(r"EXTERIOR COLOR(?:(?!INTERIOR COMPONENT OPTIONS\n).*\n)*(?:INTERIOR COMPONENT OPTIONS\n)")
+    paint_text_pattern = re.compile(r"EXTERIOR\s*COLOR(?:(?!INTERIOR\s*COMPONENT\s*OPTIONS\n).*\n)*(?:INTERIOR\s*COMPONENT\s*OPTIONS\n)")
     #paint_pattern = re.compile(r"^(?:\w+\s)+\w+\n?\r?^(?:X\s|-\s)*^\b\d[A-Z]\d[A-Z]|^(?:\w+\s)+\w+\n?\r?^(?:X\s|-\s)*^\b[A-Z]\d[A-Z]\d", flags=re.MULTILINE)
     interior_pattern = re.compile(r"\b(?:(?!\n|IN)\(?[A-Z]{2}\)?\s.*){1,8}(?=EXTERIOR COLOR \/)")
 
