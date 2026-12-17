@@ -24,7 +24,7 @@ if file_path:
 
     #pattern that selects the text from *MDL pricing to just after exterior paints
     #this allows us to loop through each chunk of text, knowing it is one model
-    each_model_text_pattern = re.compile(r"\w{6}\s\$\d{1,3},?\d{1,3}\s\$\d{1,3},?\d{1,3}\n(?:(?!\w{6}\s\$\d+,?\d+\s\$\d+,?\d+\n|INTERIOR COMPONENT OPTIONS\n).*\n)*(?:INTERIOR COMPONENT OPTIONS\n|\$\d+,?\d+\s\$\d+,?\d+\n)", flags=re.MULTILINE)
+    each_model_text_pattern = re.compile(r"\w{6}\s\$\d{1,3},?\d{1,3}\s\$\d{1,3},?\d{1,3}\n(?:(?!\w{6}\s\$\d+,?\d+\s\$\d+,?\d+\n|INTERIOR COMPONENT OPTIONS\n|INTERIORCOMPONENTOPTIONS).*\n)*(?:INTERIOR COMPONENT OPTIONS\n|INTERIORCOMPONENTOPTIONS\n|\$\d+,?\d+\s\$\d+,?\d+\n)", flags=re.MULTILINE)
     each_model_text = each_model_text_pattern.findall(whole_text)
 
     model_pattern = re.compile(r"\w{6}\s\$\d{1,3},?\d{1,3}\s\$\d{1,3},?\d{1,3}")

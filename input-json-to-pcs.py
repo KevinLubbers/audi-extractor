@@ -276,7 +276,7 @@ try:
         #separate the code and name from the clipboard data
         for line in copy_options.splitlines():
             code, name = line.split(maxsplit=1)
-            lookup.append((code, name))
+            lookup.append(code)
         #return to option input field
         for _ in range(7):
             pyautogui.hotkey('shift', 'tab')
@@ -291,14 +291,8 @@ try:
         paint_list = []
         #contains all options for this MY - used to compare against last MY options
         display_list = []
-        display_list.append(f"{'Option':<7} {'Type':<15} {'Invoice':<9} {'MSRP':<9} {'Name':<30}")
         #loop through options for current model
         for each_option in each_model["options"]:
-            display_text = f"{each_option["option"]:<7} {each_option["type"]:<15} {each_option["invoice"]:<9} {each_option["msrp"]:<9} {each_option["name"]:<30}"
-            display_list.append(display_text)
-            if each_option["type"] == "Color" or each_option["type"] == "Trim-Color":
-                paint_list.append(each_option["option"])
-
             #write option code then check if it exists in PCS
             #add to bad options if doesnt exist
             pyautogui.write(each_option["option"], interval=0.1)
@@ -318,6 +312,9 @@ try:
             time.sleep(1)
             copy_check = pyperclip.paste().strip()
             if not copy_check == each_option["option"]:
+                #user adds the name of the option if it doesn't have a name
+                if not each_option.get("name"):
+                    each_option["name"] = easygui.enterbox(f"Enter the name for option {each_option["option"]}:", "New Audi Option Name")
                 bad_options.append(each_option)
                 addBadOption(each_option["option"], each_option["name"], each_option["type"], each_option["invoice"], each_option["msrp"])
             else:
@@ -368,14 +365,25 @@ try:
             pyautogui.hotkey('shift', 'tab')
             pyautogui.hotkey('shift', 'tab')
             pyautogui.hotkey('shift', 'tab')
-        
+            
+            #add current option to the display_list
+            display_list.append(each_option["option"])
+            
+            if each_option["type"] == "Color" or each_option["type"] == "Trim-Color":
+                paint_list.append(each_option["option"])
+
         
         #options loop end - allow user to clean up old codes
+        shared_options = set(display_list) & set(lookup)
+        only_in_pcs = set(lookup) - set(display_list)
+        only_in_og = set(display_list) - set(lookup)
         addPaintsToColorChart(paint_list)
-        display_list = "\n".join(display_list)
+        msg_text = "Options only in PCS\n" + "\n".join(only_in_pcs)
+        msg_text += "New options from OG\n" + "\n".join(only_in_og)
+        msg_text += "Shared Options\n" + "\n".join(shared_options)
         easygui.msgbox(
-            msg="New Options:\n" + display_list,
-            title="Delete Old Options"
+            msg=msg_text,
+            title="Comparisons of options"
         )
         
         #Log Info 
