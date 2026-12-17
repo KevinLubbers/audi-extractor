@@ -41,7 +41,7 @@ if file_path:
     paint_pattern = re.compile(r"(?P<normal_paint_order>^.*\n^(?:X\s?|-\s?|x\s?)+\n^[A-Z0-9]{4}\b)|(?P<odd_order_paint>^.*\n^[A-Z0-9]{4}\b)", flags=re.MULTILINE)
     paint_text_pattern = re.compile(r"EXTERIOR\s*COLOR(?:(?!INTERIOR\s*COMPONENT\s*OPTIONS\n).*\n)*(?:INTERIOR\s*COMPONENT\s*OPTIONS\n)")
     #paint_pattern = re.compile(r"^(?:\w+\s)+\w+\n?\r?^(?:X\s|-\s)*^\b\d[A-Z]\d[A-Z]|^(?:\w+\s)+\w+\n?\r?^(?:X\s|-\s)*^\b[A-Z]\d[A-Z]\d", flags=re.MULTILINE)
-    interior_pattern = re.compile(r"\b(?:(?!\n|IN)\(?[A-Z]{2}\)?\s.*){1,8}(?=EXTERIOR\s*COLOR\s*\/)")
+    interior_pattern = re.compile(r"\b(?:(?!\n|IN)\(?[A-Z]{2}\)?\s.*){1,8}\n?(?=EXTERIOR\s*COLOR\s*\/)")
 
     #simplified creating our data structure by looping over regex matches instead of needing to parse each model out of each line
     model_list = []
