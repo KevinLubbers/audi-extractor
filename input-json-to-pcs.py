@@ -316,6 +316,7 @@ try:
                 if not each_option.get("name"):
                     each_option["name"] = easygui.enterbox(f"Enter the name for option {each_option["option"]}:", "New Audi Option Name")
                 pcs_window[0].activate()
+                time.sleep(1)
                 bad_options.append(each_option)
                 addBadOption(each_option["option"], each_option["name"], each_option["type"], each_option["invoice"], each_option["msrp"])
             else:
@@ -375,16 +376,42 @@ try:
 
         
         #options loop end - allow user to clean up old codes
-        shared_options = set(display_list) & set(lookup)
-        only_in_pcs = set(lookup) - set(display_list)
-        only_in_og = set(display_list) - set(lookup)
+        shared_options = sorted(set(display_list) & set(lookup))
+        only_in_pcs = sorted(set(lookup) - set(display_list))
+        only_in_og = sorted(set(display_list) - set(lookup))
+
         addPaintsToColorChart(paint_list)
-        msg_text = "Options only in PCS\n" + "\n".join(only_in_pcs)
-        msg_text += "New options from OG\n" + "\n".join(only_in_og)
-        msg_text += "Shared Options\n" + "\n".join(shared_options)
-        easygui.msgbox(
-            msg=msg_text,
-            title="Comparisons of options"
+
+        column_width = 30
+
+        #build a show a helpful msgbox to assist in cleaning up old codes
+        columns = [
+            ("Options only in PCS", only_in_pcs),
+            ("New options from OG", only_in_og),
+            ("Shared Options", shared_options)
+        ]
+
+        msg_text = ""
+
+        # Column headers
+        for title, options in columns:
+            msg_text += f"{title:<{column_width}}"
+
+        msg_text += "\n" + "-" * (column_width * 3) + "\n"
+
+        # Column contents
+        max_rows = max(len(options) for _, options in columns)
+
+        for i in range(max_rows):
+            for _, options in columns:
+                value = options[i] if i < len(options) else ""
+                msg_text += f"{value:<{column_width}}"
+            msg_text += "\n"
+
+        easygui.textbox(
+            msg="Comparison of options:",
+            title="Comparisons of options",
+            text=msg_text
         )
         
         #Log Info 
